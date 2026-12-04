@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventaire sauces Soreal Ilou</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EC;--card:#FFFFFF;--ink:#1F1A16;--muted:#6E655D;--line:#E4DDD3;--field:#FFF7DA;--red:#D8432E;--wa:#1FA855;--wad:#178A45;
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120F;--card:#211C18;--ink:#F3EEE8;--muted:#B0A69C;--line:#3A322B;--field:#2E2A1B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120F;--card:#211C18;--ink:#F3EEE8;--muted:#B0A69C;--line:#3A322B;--field:#2E2A1B;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.w{max-width:760px;margin:0 auto;padding:22px 14px 120px}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.logos img{display:block;height:auto}
+.lg-ir{width:min(160px,44%)}
+.lg-fs{width:min(150px,40%)}
+h1{font:800 34px/1 "Bricolage Grotesque",Figtree,sans-serif;margin:0}
+h1 span{color:var(--red)}
+.sub{color:var(--muted);margin:6px 0 16px;font-size:17px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.who label{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.who input{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);color:var(--ink)}
+.help{font-size:15px;color:var(--muted);margin:12px 2px}
+.help b{color:var(--ink)}
+details.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font:800 22px "Bricolage Grotesque",sans-serif}
+details.cat summary::-webkit-details-marker{display:none}
+.dot{width:14px;height:14px;border-radius:5px;background:var(--fc);flex:none}
+.prog{margin-left:auto;font:700 14px Figtree,sans-serif;color:var(--muted);background:var(--bg);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.prog.full{background:var(--wa);color:#fff}
+details.cat summary::after{content:"▾";color:var(--muted);font-size:18px}
+details.cat[open] summary::after{content:"▴"}
+.cond{font-size:14px;color:var(--muted);padding:0 14px 10px}
+.it{border-top:1px solid var(--line);padding:12px 14px}
+.it.done{background:color-mix(in srgb,var(--wa) 8%,var(--card))}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.hd b{font-size:19px}
+.hd small{color:var(--muted);font-size:13px}
+.hd .tot{font:800 20px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.hd .tot.z{color:var(--muted);font-weight:600;font-size:15px}
+.f{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.f label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.f input{font:800 24px "Bricolage Grotesque",sans-serif;width:100%;height:50px;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:0}
+.f input:disabled{opacity:.3}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.send .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.send .info{flex:1;font-size:15px;color:var(--muted)}
+.send .info b{color:var(--ink);font-size:18px;display:block}
+.wa{display:inline-flex;align-items:center;gap:8px;font:700 18px Figtree,sans-serif;background:var(--wa);color:#fff;text-decoration:none;border-radius:14px;padding:14px 18px;border:0;cursor:pointer}
+.wa:hover{background:var(--wad)}
+.wa svg{width:22px;height:22px;fill:#fff}
+.sm{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+@media (max-width:480px){.who{grid-template-columns:1fr}.f input{height:48px;font-size:22px}.send .info{font-size:13px}.wa{padding:13px 14px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="logos"><img src="data:image/png;base64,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" alt="Inter-Resto" class="lg-ir"><img src="data:image/png;base64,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" alt="Soreal" class="lg-fs"></div>
+  <h1>Inventaire sauces <span>Soreal Ilou</span></h1>
+  <p class="sub">Compte le stock, référence par référence, puis envoie-le à Monir sur WhatsApp en 1 clic.</p>
+  <div id="recv" hidden style="background:#E3F5EA;border:2px solid var(--wa);border-radius:16px;padding:14px;margin:0 0 14px;color:#173B25"></div>
+
+  <div class="who">
+    <label>Ton prénom<input id="nom" autocomplete="name" placeholder="ex. Abshar"></label>
+    <label>WhatsApp de Monir<input id="tel" inputmode="tel" autocomplete="off" placeholder="ex. 06 12 34 56 78"></label>
+  </div>
+  <p class="help">Pour chaque sauce, remplis ce que tu vois : <b>palettes, couches, colis et unités en vrac</b>. Le total en unités se calcule tout seul. Laisse vide ce qui est à 0. Tout reste enregistré si tu fermes la page.</p>
+
+  <div id="list"></div>
+
+  <div class="tools">
+    <button class="sm" id="cl" style="border-color:var(--wa);color:var(--wad)">🔗 Copier le lien</button>
+    <button class="sm" id="xl" style="border-color:#1D6F42;color:#1D6F42">📊 Extraction Excel</button>
+    <button class="sm" id="fh">📎 Envoyer en fichier HTML</button>
+    <button class="sm" id="tx">💬 Envoyer en texte détaillé</button>
+    <button class="sm" id="cp">Copier le message</button>
+    <button class="sm" id="rz">Nouvel inventaire (tout vider)</button>
+  </div>
+  <textarea id="msgbox" hidden readonly style="width:100%;min-height:220px;margin-top:10px;font:15px/1.4 ui-monospace,monospace;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)" aria-label="Message à copier"></textarea>
+  <details class="cat" id="nt" open style="--fc:#1F8A8A"><summary><span class="dot"></span>📝 Note</summary><div class="cond" style="font-size:16px">Un mot pour Monir : produit abîmé, rupture, erreur de livraison, palette à déplacer…</div><textarea id="note" maxlength="300" placeholder="ex. 2 seaux pitta 10 L percés, carton BIB ketchup abîmé" style="width:calc(100% - 28px);margin:0 14px 14px;min-height:110px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--field);color:var(--ink)" aria-label="Note pour Monir"></textarea></details>
+</div>
+
+<div class="send"><div class="in">
+  <div class="info" id="info"></div>
+  <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Envoyer le lien</a>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const IT=[{"r": "AUTH5", "sf": "", "n": "Authentic Tasty Burger 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH4", "sf": "", "n": "Authentic Rio 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH1", "sf": "", "n": "Authentic BBQ 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH10", "sf": "", "n": "Authentic Magic Grill 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH11", "sf": "", "n": "Authentic Cheese Pepper 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH7", "sf": "", "n": "Tasty Tikka Curry 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH8", "sf": "", "n": "Authentic Chicken Bacon 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH9", "sf": "", "n": "Authentic Captain Fish 900 ml", "f": "Squeeze 900 ml"}, {"r": "ILO38", "sf": "", "n": "Ilou Caesar 900 ml", "f": "Squeeze 900 ml"}, {"r": "AUTH12", "sf": "", "n": "Authentic Cheese Pepper 3 kg", "f": "Seau 3 kg"}, {"r": "AUTH16", "sf": "", "n": "Authentic Tikka Curry 3 kg", "f": "Seau 3 kg"}, {"r": "AUTH15", "sf": "", "n": "Authentic BBQ 3 kg", "f": "Seau 3 kg"}, {"r": "AUTH14", "sf": "", "n": "Authentic Chicken Bacon 3 kg", "f": "Seau 3 kg"}, {"r": "AUTH13", "sf": "", "n": "Authentic Tasty Burger 3 kg (promo)", "f": "Seau 3 kg"}, {"r": "ILO39", "sf": "", "n": "Ilou Sauce Salade 30 g × 48", "f": "Dosettes"}, {"r": "MAYOST", "sf": "", "n": "Sticks Mayonnaise Authentic Tasty 500 × 10 ml", "f": "Sticks"}, {"r": "AUTSTIK", "sf": "", "n": "Sticks Ketchup Authentic Tasty 500 × 10 ml", "f": "Sticks"}];
+const CAT=[
+ ['Squeeze 900 ml','Squeeze 900 ml (carton de 10)','squeez',{u:10,c:4,p:60},'#D8432E'],
+ ['Seau 3 kg','Seaux 3 kg (colis de 4)','seaux',{u:4,c:7,p:42},'#7FA300'],
+ ['Dosettes','Dosettes 30 g (colis de 48)','dosettes',{u:48,c:12,p:288},'#7B5CC4'],
+ ['Sticks','Sticks 500 × 10 ml (carton)','cartons',{u:1,c:14,p:112},'#E8A317']
+];
+const $=id=>document.getElementById(id);
+const LS='soreal-inventaire-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+st.v=st.v||{};st.open=st.open||{};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+if(!st.tel)st.tel='06 86 99 93 77';
+$('nom').value=st.nom||'';$('note').value=st.note||'';
+$('note').addEventListener('input',e=>{st.note=e.target.value;save();refresh()});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('tel').value=st.tel||'';
+const num=v=>{if(v==null||String(v).trim()==='')return 0;const n=+String(v).replace(',','.');return isNaN(n)?0:n};
+const has=r=>{const x=st.v[r]||{};return ['p','k','c','u'].some(f=>x[f]!=null&&String(x[f]).trim()!=='')};
+function total(it,k){const x=st.v[it.r]||{};return num(x.p)*(k.p||0)*k.u+num(x.k)*(k.c||0)*k.u+num(x.c)*k.u+num(x.u)}
+function build(){
+  let h='';
+  CAT.forEach(([f,t,w,k,col])=>{const its=IT.filter(i=>i.f===f);if(!its.length)return;
+    h+=`<details class="cat" data-f="${f}" style="--fc:${col}"${st.open[f]?' open':''}><summary><span class="dot"></span>${t}<span class="prog" data-p="${f}"></span></summary>
+    <div class="cond">1 colis = ${k.u} ${w}${k.c?` · 1 couche = ${k.c} colis`:''}${k.p?` · 1 palette = ${k.p} colis`:''}</div>`;
+    its.forEach(it=>{const x=st.v[it.r]||{};const inp=(fl,lab,dis)=>`<label>${lab}<input inputmode="decimal" autocomplete="off" data-r="${it.r}" data-k="${fl}" value="${x[fl]??''}"${dis?' disabled':''} aria-label="${lab} ${it.n} ${t}"></label>`;
+      h+=`<div class="it" data-it="${it.r}"><div class="hd"><div><b>${it.n}</b> <small>${it.sf||it.r}</small></div><span class="tot" data-t="${it.r}"></span></div>
+      <div class="f">${inp('p','Palettes',!k.p)}${inp('k','Couches',!k.c)}${inp('c','Colis')}${inp('u','Unités')}</div></div>`});
+    h+='</details>'});
+  $('list').innerHTML=h;
+}
+function refresh(){
+  let done=0;
+  CAT.forEach(([f,t,w,k])=>{const its=IT.filter(i=>i.f===f);const d=its.filter(i=>has(i.r)).length;done+=d;
+    const pg=document.querySelector(`[data-p="${CSS.escape(f)}"]`);if(pg){pg.textContent=`${d} / ${its.length}`;pg.classList.toggle('full',d===its.length)}
+    its.forEach(it=>{const el=document.querySelector(`[data-t="${CSS.escape(it.r)}"]`),row=document.querySelector(`[data-it="${CSS.escape(it.r)}"]`);
+      if(has(it.r)){el.textContent=`= ${total(it,k).toLocaleString('fr-FR')} ${w}`;el.classList.remove('z');row.classList.add('done')}else{el.textContent='pas compté';el.classList.add('z');row.classList.remove('done')}})});
+  $('info').innerHTML=`<b>${done} / ${IT.length} sauces comptées</b>${done<IT.length?'Les sauces vides partent comme « pas compté ».':'Inventaire complet ✔'}`;
+  const msg=message();const tel=String(st.tel||'').replace(/\D/g,'').replace(/^0(\d{9})$/,'33$1');
+  $('wa').href=`https://wa.me/${tel}?text=${encodeURIComponent(linkMsg())}`;const fb=$('fbt');if(fb)fb.value=linkMsg();
+}
+function message(){
+  const d=new Date();let m=`📦 *INVENTAIRE SAUCES SOREAL ILOU*\n${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${st.nom?` · par ${st.nom}`:''}\n`;
+  const miss=[];
+  CAT.forEach(([f,t,w,k])=>{const its=IT.filter(i=>i.f===f);const ok=its.filter(i=>has(i.r));its.filter(i=>!has(i.r)).forEach(i=>miss.push(`${i.n} (${t})`));if(!ok.length)return;
+    m+=`\n*${t}*\n`;
+    ok.forEach(it=>{const x=st.v[it.r]||{};const parts=[];if(num(x.p))parts.push(`${num(x.p)} pal`);if(num(x.k))parts.push(`${num(x.k)} couche${num(x.k)>1?'s':''}`);if(num(x.c))parts.push(`${num(x.c)} colis`);if(num(x.u))parts.push(`${num(x.u)} u`);
+      m+=`• ${it.r} ${it.n} : *${total(it,k).toLocaleString('fr-FR')} ${w}*${parts.length>1||(parts.length&&!num(x.u))?` (${parts.join(' + ')})`:''}\n`})});
+  if(miss.length)m+=`\n⚠ Pas compté : ${miss.join(', ')}\n`;
+  if((st.note||'').trim())m+=`\n📝 *Note :* ${st.note.trim()}\n`;
+  return m;
+}
+$('list').addEventListener('input',e=>{const i=e.target;if(!i.dataset.r)return;(st.v[i.dataset.r]=st.v[i.dataset.r]||{})[i.dataset.k]=i.value;save();refresh()});
+$('list').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.f){st.open[d.dataset.f]=d.open;save()}},true);
+$('nom').addEventListener('input',e=>{st.nom=e.target.value;save();refresh()});
+$('tel').addEventListener('input',e=>{st.tel=e.target.value;save();refresh()});
+$('cp').onclick=async()=>{const b=$('cp');const msg=message();let ok=false;try{await navigator.clipboard.writeText(msg);ok=true}catch(e){}if(!ok){const ta=$('msgbox');ta.hidden=false;ta.value=msg;ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(e){}}b.textContent=ok?'Copié ✔ → colle-le dans WhatsApp':'Sélectionne le texte et copie-le';setTimeout(()=>b.textContent='Copier le message',2500)};
+const sendFile=async()=>{
+  const name=`inventaire_soreal_ilou_${new Date().toISOString().slice(0,10)}.html`;const file=new File([report()],name,{type:'text/html'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Inventaire sauces Soreal Ilou'});return}}catch(err){if(err&&err.name==='AbortError')return}
+  try{const dl=await (window.claude?.use?.('downloads')||Promise.resolve(null)).catch(()=>null);if(dl){await dl.save({filename:name,data:file})}else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}}catch(_){}
+  $('info').innerHTML='<b>Fichier HTML téléchargé</b>Ouvre WhatsApp → trombone → Document → choisis le fichier.';
+};
+function waSend(txt){
+  const tel=String(st.tel||'').replace(/\D/g,'').replace(/^0(\d{9})$/,'33$1');const t=encodeURIComponent(txt);
+  const q=`${tel?`phone=${tel}&`:''}text=${t}`;const app=`whatsapp://send?${q}`,web=`https://api.whatsapp.com/send?${q}`;
+  let left=false;const h=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',h);
+  try{window.location.href=app}catch(_){}
+  setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(left)return;let w=null;try{w=window.open(web,'_blank')}catch(_){}if(!w){try{window.top.location.href=web}catch(_){window.location.href=web}}},1200);
+}
+const PREV='https://claude.ai/artifact/61Ar6gSo1b7knB9HenqpsE',INV=(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))?location.href.split('#')[0]:'https://inter-resto.github.io/inventaire-soreal-ilou/';
+const ri=v=>Math.max(0,Math.round(num(v)));
+function invHash(){const d=new Date(),p=n=>String(n).padStart(2,'0');const nom=(st.nom||'x').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,20)||'x';
+  let h=`inv2-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${nom}`;
+  CAT.forEach(([f,t,w,k])=>IT.filter(i=>i.f===f&&has(i.r)).forEach(it=>{const x=st.v[it.r]||{};h+=`-${it.r}-${ri(x.p)}-${ri(x.k)}-${ri(x.c)}-${ri(x.u)}`}));
+  const nt=(st.note||'').trim().slice(0,300);if(nt)h+='-note-'+[...new TextEncoder().encode(nt)].map(b=>b.toString(16).padStart(2,'0')).join('');return h}
+function linkMsg(){const n=IT.filter(i=>has(i.r)).length;const d=new Date();return `📦 Inventaire sauces Soreal Ilou du ${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${st.nom?' par '+st.nom:''} : ${n}/${IT.length} sauces comptées.${(st.note||'').trim()?'\n📝 '+st.note.trim():''}\n👉 ${INV}#${invHash()}`}
+$('wa').addEventListener('click',async e=>{refresh();const mob=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(mob&&navigator.share){e.preventDefault();try{await navigator.share({text:linkMsg()});return}catch(err){if(err&&err.name==='AbortError')return}}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios){e.preventDefault();const u=$('wa').href;try{window.top.location.href=u}catch(_){window.location.href=u}}});
+$('cl').addEventListener('click',async()=>{const b=$('cl'),lab='🔗 Copier le lien',t=linkMsg();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){}
+  if(!ok){const ta=$('msgbox');ta.hidden=false;ta.value=t;ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(_){}}
+  b.textContent=ok?'✔ Copié → colle-le dans WhatsApp':'Sélectionne le texte ci-dessous et copie-le';setTimeout(()=>b.textContent=lab,3000)});
+$('fh').addEventListener('click',e=>{e.preventDefault();sendFile()});
+$('tx').addEventListener('click',e=>{e.preventDefault();waSend(message())});
+$('rz').onclick=()=>{if(confirm('Effacer tout l’inventaire pour en commencer un nouveau ?')){st.v={};st.note='';$('note').value='';save();build();refresh()}};
+function report(){
+  const d=new Date(),items=[];let rows='';
+  CAT.forEach(([f,t,w,k])=>{const its=IT.filter(i=>i.f===f);rows+=`<tr class="g"><td colspan="4">${t}</td></tr>`;
+    its.forEach(it=>{const x=st.v[it.r]||{};const ok=has(it.r);const tot=ok?total(it,k):null;
+      items.push({r:it.r,sf:it.sf,n:it.n,f,unit:w,total:tot,p:num(x.p),k:num(x.k),c:num(x.c),u:num(x.u)});
+      const parts=[];if(num(x.p))parts.push(num(x.p)+' pal');if(num(x.k))parts.push(num(x.k)+' couche(s)');if(num(x.c))parts.push(num(x.c)+' colis');if(num(x.u))parts.push(num(x.u)+' u');
+      rows+=`<tr${ok?'':' class="m"'}><td>${it.r}<br><small>${it.sf}</small></td><td>${it.n}</td><td class="n"><b>${ok?tot.toLocaleString('fr-FR')+' '+w:'pas compté'}</b></td><td>${parts.join(' + ')}</td></tr>`})});
+  const data={type:'inventaire-soreal',v:1,date:d.toISOString(),nom:st.nom||'',items};
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventaire sauces Soreal Ilou ${d.toLocaleDateString('fr-FR')}</title><style>body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:16px;color:#1F1A16;background:#fff}h1{font-size:24px;margin:0}p{color:#6E655D;margin:4px 0 12px}table{width:100%;border-collapse:collapse}td{padding:7px 8px;border-bottom:1px solid #E4DDD3;vertical-align:top}td.n{text-align:right;white-space:nowrap}tr.g td{background:#F4F1EC;font-weight:700;font-size:17px}tr.m td{color:#B0A69C}small{color:#6E655D}</style></head><body><h1>📦 Inventaire sauces Soreal Ilou</h1><p>${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${st.nom?' · par '+st.nom:''}</p>${(st.note||'').trim()?`<p style="color:#1F1A16;background:#FFF7DA;padding:8px 10px;border-radius:8px">📝 <b>Note :</b> ${esc(st.note.trim())}</p>`:''}<table>${rows}</table><script type="application/json" id="inv-data">${JSON.stringify(data).replace(/</g,'\\u003c')}<\/script></body></html>`;
+}
+const oldFileShare=async()=>{const b=$('fh');const lab='📎 Envoyer en fichier (HTML)';const name=`inventaire_soreal_ilou_${new Date().toISOString().slice(0,10)}.html`;
+  const file=new File([report()],name,{type:'text/html'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Inventaire sauces Soreal Ilou',text:message()});b.textContent='Envoyé ✔'}
+    else{const dl=await window.claude?.use?.('downloads').catch(()=>null);if(dl){await dl.save({filename:name,data:file})}else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}b.textContent='Fichier téléchargé → envoie-le sur WhatsApp'}}
+  catch(e){if(e&&e.name==='AbortError'){b.textContent=lab;return}b.textContent='Impossible, utilise Copier'}setTimeout(()=>b.textContent=lab,3000)};
+function loadFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith('inv2-'))return false;
+  let t=h.split('-');let NOTE='';const ni=t.indexOf('note');if(ni>3){try{NOTE=new TextDecoder().decode(new Uint8Array(((t[ni+1]||'').match(/../g)||[]).map(x=>parseInt(x,16))))}catch(_){}t=t.slice(0,ni)}const dt=t[1]||'',tm=t[2]||'',nom=t[3]||'x';const v={};
+  for(let i=4;i+4<t.length;i+=5){const r=t[i];if(!IT.some(x=>x.r===r))continue;const o={};['p','k','c','u'].forEach((f,j)=>{const n=+t[i+1+j];if(n)o[f]=String(n)});if(!Object.keys(o).length)o.u='0';v[r]=o}
+  st.v=v;save();build();refresh();
+  const by=nom!=='x'?nom:'le magasinier';let ph=`inv-${dt}-${tm}-${nom}`;CAT.forEach(([f,tt,w,k])=>IT.filter(i=>i.f===f&&v[i.r]).forEach(it=>{ph+=`-${it.r}-${Math.round(total(it,k))}`}));
+  const b=$('recv');b.hidden=false;b.innerHTML=`<b style="font-size:19px">📲 Inventaire reçu de ${by}</b><br>Du ${dt.slice(6,8)}/${dt.slice(4,6)}/${dt.slice(0,4)} à ${tm.slice(0,2)}h${tm.slice(2)} · ${Object.keys(v).length} sauces comptées. Les cases ci-dessous sont remplies avec ses chiffres.${NOTE?`<div style="margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;color:#1F1A16">📝 <b>Note :</b> ${esc(NOTE)}</div>`:''}`;
+  return true}
+
+$('xl').addEventListener('click',async()=>{const b=$('xl'),lab='📊 Extraction Excel';
+  try{if(!window.XLSX)throw new Error('lib');const d=new Date();
+    const aoa=[['INVENTAIRE SAUCES SOREAL ILOU'],['Date',d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})],['Fait par',st.nom||''],['Note',(st.note||'').trim()],[],['Catégorie','Réf.','Code','Sauce','Palettes','Couches','Colis','Unités','Total','Unité']];
+    let n=0;CAT.forEach(([f,tt,w,k])=>IT.filter(i=>i.f===f).forEach(it=>{const x=st.v[it.r]||{};const ok=has(it.r);if(ok)n++;
+      aoa.push([tt,it.r,it.sf||'',it.n,num(x.p)||null,num(x.k)||null,num(x.c)||null,num(x.u)||null,ok?total(it,k):'pas compté',w])}));
+    aoa.push([],['','','','Sauces comptées',n+' / '+IT.length]);
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:20},{wch:10},{wch:11},{wch:20},{wch:9},{wch:9},{wch:8},{wch:8},{wch:11},{wch:9}];
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inventaire');
+    const name=`inventaire_soreal_ilou_${d.toISOString().slice(0,10)}.xlsx`;const blob=new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const dl=await (window.claude?.use?.('downloads')||Promise.resolve(null)).catch(()=>null);
+    if(dl){await dl.save({filename:name,data:blob})}else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    b.textContent='✔ Excel téléchargé'}catch(e){b.textContent='Impossible, réessaie'}
+  setTimeout(()=>b.textContent=lab,2500)});
+build();refresh();loadFromHash();window.addEventListener('hashchange',loadFromHash);
+</script>
+</body>
+</html>
